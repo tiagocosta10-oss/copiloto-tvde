@@ -1,0 +1,45 @@
+{
+  "name": "Copiloto TVDE",
+  "short_name": "Copiloto TVDE",
+  "description": "Aplicação Progressive Web App para motoristas TVDE e estafetas - cálculo de lucro, metas e alertas rodoviários",
+  "start_url": "/index.html?utm_source=pwa",
+  "display": "standalone",
+  "theme_color": "#10b981",
+  "background_color": "#0f0f0f",
+  "orientation": "portrait-primary",
+  "display_override": "window-control-overlay",
+  "categories": ["transportation", "utilities"],
+  "icons": [
+    {
+      "src": "https://cdn.jsdelivr.net/npm/tailwindcss@latest/dist/assets/logo.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/npm/tailwindcss@latest/dist/assets/logo.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nova Calculadora",
+      "short_name": "Calculadora",
+      "url": "/index.html",
+      "icons": [{ "src": "https://cdn.jsdelivr.net/npm/tailwindcss@latest/dist/assets/logo.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "Metas Diárias",
+      "short_name": "Metas",
+      "url": "/index.html",
+      "icons": [{ "src": "https://cdn.jsdelivr.net/npm/tailwindcss@latest/dist/assets/logo.svg", "sizes": "96x96" }]
+    }
+  ],
+  "protocol_handlers": [
+    {
+      "name": "WhatsApp Share",
+      "protocol": "whatsapp",
+      "url": "whatsapp://send?text=Teste%20Copiloto%20TVDE"
+    }
+  ]
+}
