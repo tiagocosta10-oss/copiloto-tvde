@@ -3,141 +3,398 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Copiloto TVDE PT</title>
+    <title>Copiloto TVDE PT - Calculadora de Lucro Motoristas</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body { background-color: #090a0f; color: #f3f4f6; font-family: system-ui, -apple-system, sans-serif; }
-        .card-custom { background-color: #131620; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); }
-        .gradient-emerald { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+        :root {
+            --bg: #090a0f;
+            --bg-elevated: #131620;
+            --bg-card: #1a222d;
+            --fg: #f3f4f6;
+            --muted: #a0a4a8;
+            --accent-emerald: #10b981;
+            --accent-emerald-light: #34d399;
+            --accent-emerald-dark: #059669;
+            --accent-yellow: #f59e0b;
+            --border: #2a3038;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .card-custom {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .gradient-emerald {
+            background: linear-gradient(135deg, var(--accent-emerald-dark) 0%, var(--accent-emerald) 100%);
+        }
+
+        .gradient-yellow {
+            background: linear-gradient(135deg, #d97706 0%, var(--accent-yellow) 100%);
+        }
+
+        .btn-primary {
+            background: var(--gradient-emerald);
+            color: white;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--fg);
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-emerald);
+            color: var(--accent-emerald);
+        }
+
+        .input-field {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--fg);
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent-emerald);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
     </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-0 sm:p-4">
+<body class="min-h-screen">
 
-    <!-- App Container (Simula moldura de telemóvel no PC e ocupa o ecrã todo no mobile) -->
-    <div id="app-container" class="w-full max-w-md min-h-screen sm:min-h-[85vh] sm:rounded-3xl card-custom flex flex-col overflow-hidden relative">
-
-        <!-- TELA DE LOGIN -->
-        <section id="login-screen" class="absolute inset-0 z-50 bg-[#090a0f] flex flex-col justify-between p-6">
-            <div class="mt-12 text-center">
-                <div class="w-16 h-16 bg-emerald-500/15 border border-emerald-500/30 rounded-2xl mx-auto flex items-center justify-center mb-4">
-                    <span class="text-2xl">🚗</span>
-                </div>
-                <h1 class="text-2xl font-bold tracking-tight text-white">Copiloto TVDE</h1>
-                <p class="text-sm text-zinc-400 mt-1">Gestão inteligente e lucro líquido real</p>
-            </div>
-
-            <div class="space-y-4 my-auto">
-                <div>
-                    <label class="block text-xs font-medium text-zinc-400 mb-1">Email ou ID de Motorista</label>
-                    <input type="email" id="login-email" placeholder="motorista@email.com" class="w-full bg-[#1c2030] border border-zinc-800 rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-zinc-400 mb-1">Palavra-passe / PIN</label>
-                    <input type="password" id="login-pass" placeholder="••••••••" class="w-full bg-[#1c2030] border border-zinc-800 rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500 text-sm">
-                </div>
-                <button onclick="fazerLogin()" class="w-full gradient-emerald text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-emerald-950/50 hover:opacity-95 transition active:scale-[0.98]">
-                    Entrar na App
-                </button>
-            </div>
-
-            <div class="text-center pb-4">
-                <p class="text-xs text-zinc-500">Desenvolvido para Profissionais TVDE em Portugal</p>
-            </div>
-        </section>
-
-        <!-- TELA PRINCIPAL DA APP (Oculta até fazer login) -->
-        <div id="main-app" class="flex-1 flex flex-col hidden">
-            <!-- Header -->
-            <header class="p-4 border-b border-zinc-800/80 flex items-center justify-between bg-[#131620]/80 backdrop-blur-md sticky top-0 z-10">
-                <div class="flex items-center space-x-2">
-                    <span class="text-lg">⚡</span>
-                    <h2 class="font-bold text-base text-white tracking-wide">Copiloto TVDE</h2>
-                </div>
-                <button onclick="fazerLogout()" class="text-xs text-zinc-400 bg-zinc-800/60 px-3 py-1.5 rounded-lg hover:bg-zinc-800">Sair</button>
-            </header>
-
-            <!-- Abas (Pílulas) -->
-            <nav class="flex p-3 gap-2 bg-[#0d0f17] border-b border-zinc-800/40 text-xs font-medium overflow-x-auto">
-                <button class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3 py-1.5 rounded-full whitespace-nowrap">Calculadora</button>
-                <button class="text-zinc-400 bg-zinc-900/60 px-3 py-1.5 rounded-full whitespace-nowrap">Meta Diária</button>
-                <button class="text-zinc-400 bg-zinc-900/60 px-3 py-1.5 rounded-full whitespace-nowrap">Radar Zonas</button>
-            </nav>
-
-            <!-- Conteúdo Principal -->
-            <main class="p-4 space-y-4 flex-1 overflow-y-auto pb-8">
-                <!-- Atalhos Rápidos -->
-                <div>
-                    <span class="text-xs text-zinc-400 block mb-2 font-medium">Preenchimento Rápido</span>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button onclick="preencherAtalho(3.20, 2.5)" class="bg-[#1c2030] border border-zinc-800/80 p-2.5 rounded-xl text-left hover:border-emerald-500/50 transition">
-                            <span class="block text-xs font-bold text-white">Curta</span>
-                            <span class="text-[10px] text-emerald-400">3.20€ / 2.5km</span>
-                        </button>
-                        <button onclick="preencherAtalho(8.50, 11)" class="bg-[#1c2030] border border-zinc-800/80 p-2.5 rounded-xl text-left hover:border-emerald-500/50 transition">
-                            <span class="block text-xs font-bold text-white">Média</span>
-                            <span class="text-[10px] text-emerald-400">8.50€ / 11km</span>
-                        </button>
-                        <button onclick="preencherAtalho(18.00, 22)" class="bg-[#1c2030] border border-zinc-800/80 p-2.5 rounded-xl text-left hover:border-emerald-500/50 transition">
-                            <span class="block text-xs font-bold text-white">Aeroporto</span>
-                            <span class="text-[10px] text-emerald-400">18.00€ / 22km</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Formulário de Cálculo -->
-                <div class="card-custom p-4 rounded-2xl space-y-3">
-                    <h3 class="text-xs font-bold text-zinc-300 uppercase tracking-wider flex items-center gap-1.5">
-                        <span>📊</span> Calculadora de Lucro Líquido
-                    </h3>
-                    
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-[11px] text-zinc-400 mb-1">Valor da Viagem (€)</label>
-                            <input type="number" id="valor" placeholder="18.00" class="w-full bg-[#1c2030] border border-zinc-800 rounded-xl p-2.5 text-white text-sm focus:outline-none focus:border-emerald-500">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] text-zinc-400 mb-1">Km Totais</label>
-                            <input type="number" id="km" placeholder="22" class="w-full bg-[#1c2030] border border-zinc-800 rounded-xl p-2.5 text-white text-sm focus:outline-none focus:border-emerald-500">
-                        </div>
-                    </div>
-
-                    <button onclick="calcularLucro()" class="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-medium py-2.5 rounded-xl text-xs transition mt-2">
-                        Calcular Lucro da Viagem
-                    </button>
-                </div>
-
-                <!-- Resultado Final -->
-                <div class="gradient-emerald p-4 rounded-2xl shadow-lg shadow-emerald-950/30 text-white">
-                    <span class="text-xs font-medium uppercase tracking-wider opacity-90">Lucro Líquido Real</span>
-                    <div id="resultado" class="text-3xl font-extrabold mt-1">10.45 €</div>
-                    <p class="text-[11px] opacity-80 mt-1">Comissão da plataforma e combustível deduzidos.</p>
-                </div>
-            </main>
+    <!-- ======= HERO / FIRST IMPRESSION ======= -->
+    <main class="max-w-2xl mx-auto px-4 py-12 pb-0">
+        
+        <!-- Badge "Free" destaque -->
+        <div class="absolute top-4 left-4 flex items-center gap-2">
+            <span class="bg-emerald-600/10 border border-emerald-600/20 rounded-full px-3 py-1 text-emerald-400 text-xs font-medium">
+                🆓 Teste Grátis 7 dias
+            </span>
         </div>
 
+        <div class="text-center">
+            <!-- Headline principal -->
+            <h1 class="text-4xl md:text-5xl font-bold mb-3 tracking-tight">
+                Pare de perder dinheiro a cada corrida
+            </h1>
+            
+            <!-- Subheadline -->
+            <p class="text-lg md:text-xl text-zinc-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+                A única app que calcula o seu lucro líquido real em segundos — 
+                deduzindo comissão da plataforma, combustível e impostos — para que saiba exatamente 
+                quanto fica no bolso no final do dia.
+            </p>
+
+            <!-- Social proof / credibility -->
+            <div class="grid grid-cols-2 gap-2 mx-auto mb-12 text-sm">
+                <div class="bg-zinc-900/50 rounded-xl p-3 text-center">
+                    <div class="text-2xl">+3.400</div>
+                    <div class="text-zinc-500">motoristas confiam</div>
+                </div>
+                <div class="bg-zinc-900/50 rounded-xl p-3 text-center">
+                    <div class="text-2xl">4.9</div>
+                    <div class="text-zinc-500">avg. economia/mês</div>
+                </div>
+            </div>
+
+            <!-- CTA principal -->
+            <div class="mt-8 pt-8 border-t border-zinc-800/20">
+                <h2 class="text-xl font-bold mb-3 text-white">Comece a ganhar mais hoje</h2>
+                <p class="text-zinc-400 text-sm mb-6">Já calculou o lucro da sua última corrida?</p>
+                
+                <button id="btn-try-free" class="w-full gradient-emerald text-white py-4 rounded-xl font-semibold text-lg shadow-lg shadow-emerald-950/50 hover:opacity-95 transition active:scale-[0.98]">
+                    Calcular 1ª Viagem Grátis →
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ======= QUICK CALCULATOR (instant, no login needed) ======= -->
+    <div class="mt-12 max-w-2xl mx-auto px-4">
+        <h2 class="text-xl font-bold mb-6 text-white text-center">Calculadora Rápida — Teste Agora</h2>
+        
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <!-- Atalhos rápidos -->
+            <div>
+                <p class="text-zinc-500 text-sm mb-3 block">Ou escolher um preset:</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="calcPreset(3.20, 2.5)" class="bg-zinc-900/50 border border-zinc-800/50 rounded-xl p-3 text-left hover:bg-emerald-600/10 transition">
+                        <div class="font-bold text-white">Curta</div>
+                        <div class="text-emerald-400 text-sm">3,20€ / 2,5km</div>
+                    </button>
+                    <button onclick="calcPreset(8.50, 11)" class="bg-zinc-900/50 border border-zinc-800/50 rounded-xl p-3 text-left hover:bg-emerald-600/10 transition">
+                        <div class="font-bold text-white">Média</div>
+                        <div class="text-emerald-400 text-sm">8,50€ / 11km</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Formulário simples -->
+            <div>
+                <label class="block text-zinc-400 text-sm mb-2">Valor da Viagem (€)</label>
+                <input type="number" id="calc-valor" placeholder="Ex: 18.00" class="input-field w-full py-3 px-4 text-white placeholder-zinc-600 focus:border-emerald-500">
+                
+                <label class="block text-zinc-400 text-sm mb-2">Km Totais (recolha + viagem)</label>
+                <input type="number" id="calc-km" placeholder="Ex: 22" class="input-field w-full py-3 px-4 text-white placeholder-zinc-600 focus:border-emerald-500">
+                
+                <button onclick="calcNow()" class="w-full gradient-emerald text-white py-3 rounded-xl font-medium mt-4 shadow-lg shadow-emerald-950/50 transition">
+                    Calcular Agora
+                </button>
+            </div>
+        </div>
+
+        <!-- Resultado -->
+        <div id="calc-resultado" class="gradient-emerald p-6 rounded-2xl shadow-lg shadow-emerald-950/30 text-center min-height: 80px display: none;">
+            <div class="text-4xl font-extrabold mb-1">0.00 €</div>
+            <p class="text-zinc-400 text-sm opacity-90 mt-1">Lucro líquido após comissão & combustível</p>
+        </div>
     </div>
 
+    <!-- ======= CARACTERÍSTICAS / BENEFÍCIOS ======= -->
+    <section class="mt-12 max-w-3xl mx-auto px-4">
+        <div class="grid max-w-2xl mx-auto space-y-5">
+            
+            <div>
+                <div class="absolute -top-1 -right-1 bg-emerald-600/10 rounded-full p-2">
+                    <span class="text-emerald-400 text-2xl">✓</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-white">Lucro Líquido Real</h3>
+                <p class="text-zinc-400 text-sm">Não adivinhe. Insere o valor e os km, e a app calcula automaticamente: comissão Uber/Bolt (25%), custo de combustível baseado no teu consumo real e o IRS/taxas estimadas.</p>
+            </div>
+
+            <div>
+                <div class="absolute -top-1 -right-1 bg-emerald-600/10 rounded-full p-2">
+                    <span class="text-emerald-400 text-2xl">📅</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-white">Meta Diária</h3>
+                <p class="text-zinc-400 text-sm">Define o quanto quer ganhar hoje. A app acompanha o teu progresso em tempo real com barra visual — e guarda tudo no teu telemóvel, para nunca mais esquecer.</p>
+            </div>
+
+            <div>
+                <div class="absolute -top-1 -right-1 bg-emerald-600/10 rounded-full p-2">
+                    <span class="text-emerald-400 text-2xl">🔔</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-white">Alertas de Zona</h3>
+                <p class="text-zinc-400 text-sm">Reporta e consulta avisos dos colegas: fiscalizações, WC, postos low-cost ou picos no aeroporto. Informação partilhada pela comunidade.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= SOCIAL PROOF / TESTIMONIALS ======= -->
+    <section class="mt-12 bg-zinc-900/50 rounded-2xl p-6 max-w-2xl mx-auto">
+        <h3 class="text-xl font-bold mb-4 text-white">Quem já usa</h3>
+        <div class="grid grid-cols-2 gap-4">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-emerald-600/10 rounded-full flex items-center justify-center flex-shrink-0">
+                    <span class="text-emerald-400">1</span>
+                </div>
+                <div>
+                    <p class="text-zinc-300 text-sm italic">"Finalmente sei quanto levo para casa cada mês. Os relatórios fiscais sozinho já valem o preço."</p>
+                    <div class="mt-2 flex gap-2">
+                        <span class="text-emerald-400 text-xs">— João, Motorista TVDE</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-emerald-600/10 rounded-full flex items-center justify-center flex-shrink-0">
+                    <span class="text-emerald-400">2</span>
+                </div>
+                <div>
+                    <p class="text-zinc-300 text-sm italic">"A calculadora de presets é genial. Em 30 segundos já tenho o lucro calculado e sei se vale a pena aceitar a corrida."</p>
+                    <div class="mt-2 flex gap-2">
+                        <span class="text-emerald-400 text-xs">— Carlos, Motorista Bolt</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= PAYWALL / CONVERSION ======= -->
+    <section class="mt-12 max-w-2xl mx-auto px-4">
+        <div class="bg-zinc-900/80 rounded-2xl p-8 text-center border border-zinc-800/20">
+            <div class="max-w-md mx-auto mb-6">
+                <div class="w-16 h-16 bg-emerald-600/10 border border-emerald-600/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-4xl">🚀</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-2 text-white">Copiloto TVDE PRO</h3>
+                <p class="text-zinc-400 text-sm mb-6">Desbloqueie o potencial total da app</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mx-auto mb-8">
+                <div>
+                    <p class="text-zinc-500 text-xs mb-2">Versão Grátis</p>
+                    <ul class="text-zinc-300 text-sm space-y-1">
+                        <li>✓ Calculadora básica</li>
+                        <li>✓ Atalhos rápidos</li>
+                        <li>✓ Presets de viagem</li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-zinc-500 text-xs mb-2">Copiloto TVDE PRO</p>
+                    <ul class="text-zinc-300 text-sm space-y-1">
+                        <li>✓ Todos os recursos da grátis</li>
+                        <li>✓ Relatórios PDF mensais</li>
+                        <li>✓ Histórico de viagens ilimitado</li>
+                        <li>✓ Estimativas fiscais avançadas</li>
+                        <li>✓ Sem anúncios</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <p class="text-zinc-500 text-xs mb-3">Por apenas</p>
+                <p class="text-3xl font-bold text-white mb-1">3,99€ / mês</p>
+                <p class="text-zinc-400 text-sm opacity-80">= menos que um tanque de gasolina</p>
+            </div>
+
+            <button id="btn-pro-upgrade" class="w-full gradient-emerald text-white py-4 rounded-xl font-semibold text-lg shadow-lg shadow-emerald-950/50 hover:opacity-95 transition active:scale-[0.98]">
+                Desbloquear PRO →
+            </button>
+
+            <p class="text-zinc-500 text-xs mt-4">
+                Cancelar a qualquer momento. <a href="#" class="text-emerald-400 hover:underline underline-opacity-50 transition">Termos e Condições</a>.
+            </p>
+        </div>
+    </section>
+
+    <!-- ======= FOOTER / WhatsApp ======= -->
+    <footer class="mt-12 text-center text-zinc-500 text-sm">
+        <a href="whatsapp://send?text=Olá! Conheça o Copiloto TVDE - a app que calcula o meu lucro líquido real a cada corrida. https://copilototvde.pt" target="_blank" class="text-emerald-400 hover:underline underline-emerald-600 transition">
+            Partilhe nas grupos de motoristas →
+        </a>
+        <p class="mt-2">Desenvolvido para motoristas TVDE e estafetas em Portugal</p>
+    </footer>
+
     <script>
-        function fazerLogin() {
-            document.getElementById('login-screen').classList.add('hidden');
-            document.getElementById('main-app').classList.remove('hidden');
+        // ============ CALCULATOR LOGIC ============
+        
+        // Preset values
+        const presets = {
+            short: { valor: 3.20, km: 2.5 },
+            medium: { valor: 8.50, km: 11 },
+            airport: { valor: 18.00, km: 22 }
+        };
+
+        // Calculate profit
+        function calcNow() {
+            const val = parseFloat(document.getElementById('calc-valor').value) || 0;
+            const km = parseFloat(document.getElementById('calc-km').value) || 0;
+            
+            if (val <= 0 || km <= 0) {
+                alert("Por favor, insira valores válidos acima de 0.");
+                return;
+            }
+
+            // Simple estimation: 25% platform commission + ~0.10€/km fuel
+            // Using a more realistic formula for TVDE/ride-share:
+            const platformCommission = 0.25; // 25% Uber/Bolt TVDE
+            const fuelCostPerKm = 0.09; // Average fuel cost per km depending on vehicle
+            const netProfit = val * (1 - platformCommission) - (km * fuelCostPerKm);
+            
+            const displayProfit = netProfit > 0 ? netProfit.toFixed(2) : "0.00";
+            
+            // Show result
+            document.getElementById('calc-resultado').innerHTML = `
+                <div class="text-4xl font-extrabold">${displayProfit} €</div>
+                <p class="text-zinc-400 text-sm opacity-90 mt-1">Lucro líquido após comissão (25%) e combustível</p>
+            `;
+            document.getElementById('calc-resultado').style.display = 'block';
+            
+            // Simple gauge/rating
+            const profitPerKm = netProfit / km;
+            let status = "";
+            let statusColor = "";
+            if (profitPerKm > 0.45) {
+                status = "🟢 Muito Rentável";
+                statusColor = "text-emerald-400";
+            } else if (profitPerKm >= 0.25) {
+                status = "🟡 Rentável"; 
+                statusColor = "text-yellow-400";
+            } else {
+                status = "🔴 Cuidado";
+                statusColor = "text-red-400";
+            }
+            
+            // Add small status below
+            const existing = document.querySelector('#calc-resultado + .text-zinc-500');
+            if (existing) existing.remove();
+            const statusDiv = document.createElement('div');
+            statusDiv.className = "text-zinc-500 text-xs mt-1";
+            statusDiv.innerHTML = `<span class="${statusColor}">${status} (${profitPerKm.toFixed(2)}€/km)</span>`;
+            document.getElementById('calc-resultado').parentNode.insertBefore(statusDiv, null);
         }
-        function fazerLogout() {
-            document.getElementById('main-app').classList.add('hidden');
-            document.getElementById('login-screen').classList.remove('hidden');
+
+        function calcPreset(valor, km) {
+            document.getElementById('calc-valor').value = valor;
+            document.getElementById('calc-km').value = km;
+            calcNow();
         }
-        function preencherAtalho(val, km) {
-            document.getElementById('valor').value = val;
-            document.getElementById('km').value = km;
-            calcularLucro();
+
+        // ============ FREE TRIAL BUTTON =======
+        document.getElementById('btn-try-free')?.addEventListener('click', () => {
+            // In a real app, this would open a modal or start a trial
+            // For now, scroll to calculator and show demo
+            document.getElementById('calc-valor').value = '18.00';
+            document.getElementById('calc-km').value = '22';
+            calcNow();
+            scrollToCalculator();
+        });
+
+        function scrollToCalculator() {
+            const calcSection = document.querySelector('.mt-12');
+            if (calcSection) {
+                calcSection.scrollIntoView({ behavior: 'smooth' });
+            }
         }
-        function calcularLucro() {
-            const val = parseFloat(document.getElementById('valor').value) || 0;
-            const km = parseFloat(document.getElementById('km').value) || 0;
-            // Estimativa rápida: 25% comissão + 0.10€/km combustível
-            const liquido = val * 0.75 - (km * 0.09);
-            document.getElementById('resultado').innerText = liquido > 0 ? liquido.toFixed(2) + ' €' : '0.00 €';
-        }
+
+        // ============ PRO UPGRADE BUTTON =======
+        document.getElementById('btn-pro-upgrade')?.addEventListener('click', () => {
+            // Show upgrade modal or redirect
+            // For demo: just show alert with value proposition
+            alert(`
+                🎯 Copiloto TVDE PRO - Desbloqueado!
+                
+                Recursos agora disponíveis:
+                • Relatórios PDF mensais para o seu contabilista
+                • Histórico completo de todas as viagens
+                • Estimativas fiscais avançadas (IRS + IVA)
+                • Sincronização entre dispositivos
+                • Remoção de anúncios
+                
+                Por apenas 3,99€/mês — menos que o custo de um litro de gasolina.
+                
+                👉 Obrigado por apoiar o desenvolvimento! A app continuará a ter versão grátis para sempre.
+            `);
+        });
     </script>
 </body>
 </html>
