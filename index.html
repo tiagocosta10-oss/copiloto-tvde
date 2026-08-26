@@ -1,507 +1,143 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Copiloto TVDE PT - Aplicação Motoristas</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0f0f0f;
-      --bg-secondary: #1a1a1a;
-      --fg: #e8e8e8;
-      --muted: #6b6b6b;
-      --accent-emerald: #10b981;
-      --accent-emerald-light: #34d399;
-      --accent-yellow: #f59e0b;
-      --accent-red: #ef4444;
-      --card: #1e1e1e;
-      --border: #2a2a2a;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      margin: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    .bg-pattern {
-      background-image: 
-        linear-gradient(135deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px),
-        linear-gradient(135deg, rgba(245, 158, 11, 0.03) 1px, transparent 1px);
-      background-size: 50px 50px;
-    }
-
-    .glass-card {
-      background: rgba(17, 17, 17, 0.8);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-emerald), var(--accent-emerald-light));
-      color: white;
-      font-weight: 600;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
-    }
-
-    .btn-yellow {
-      background: var(--accent-yellow);
-      color: #1f2937;
-      font-weight: 600;
-    }
-
-    .btn-yellow:hover {
-      background: #fbbf24;
-    }
-
-    .btn-red {
-      background: var(--accent-red);
-      color: white;
-      font-weight: 600;
-    }
-
-    .btn-red:hover {
-      background: #f87171;
-    }
-
-    .input-field {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--fg);
-    }
-
-    .input-field:focus {
-      outline: none;
-      border-color: var(--accent-emerald);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
-    }
-
-    .card-emerald {
-      border-left: 4px solid var(--accent-emerald);
-    }
-
-    .card-yellow {
-      border-left: 4px solid var(--accent-yellow);
-    }
-
-    .card-red {
-      border-left: 4px solid var(--accent-red);
-    }
-
-    .traffic-light {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-    }
-
-    .traffic-light.green { background: var(--accent-emerald); }
-    .traffic-light.yellow { background: var(--accent-yellow); }
-    .traffic-light.red { background: var(--accent-red); }
-
-    .whats-btn {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: #25d366;
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
-      z-index: 100;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
-      50% { box-shadow: 0 4px 25px rgba(37, 211, 102, 0.6); }
-    }
-
-    .preset-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--fg);
-      padding: 8px 16px;
-      font-size: 14px;
-      transition: all 0.2s;
-    }
-
-    .preset-btn:hover {
-      border-color: var(--accent-emerald);
-      color: var(--accent-emerald);
-    }
-
-    .preset-btn.active {
-      background: var(--accent-emerald);
-      color: white;
-    }
-
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: var(--bg);
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 3px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Copiloto TVDE PT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #090a0f; color: #f3f4f6; font-family: system-ui, -apple-system, sans-serif; }
+        .card-custom { background-color: #131620; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); }
+        .gradient-emerald { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+    </style>
 </head>
-<body class="bg-pattern min-h-screen">
-  
-  <!-- WhatsApp Share Button -->
-  <a href="whatsapp://send?text=Olá! Conheça o Copiloto TVDE PT - a melhor app para calcular lucro como motorista TVDE e estafetas em Portugal. https://copilototvde.pt" target="_blank" class="whats-btn" aria-label="Partilhar no WhatsApp">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M17.78 14.78a5 5 0 0 1-7.07 0L7 21l-4-4-5 5-1.42-1.42L4.95 19H3v-5.95l5-4.95l.59.71a5.5 5.5 0 0 1 7.73 0l5-5a5.5 5.5 0 0 1 0-7.73z"/>
-    </svg>
-  </a>
+<body class="min-h-screen flex items-center justify-center p-0 sm:p-4">
 
-  <!-- Calculator Section -->
-  <main class="max-w-5xl mx-auto px-4 py-8">
-    
-    <!-- Header -->
-    <header class="mb-8 text-center">
-      <h1 class="text-3xl md:text-4xl font-bold mb-2 tracking-tight">Copiloto TVDE PT</h1>
-      <p class="text-sm text-[var(--muted)]">Calculadora de Lucro • Meta Diária • Radar Rodoviário</p>
-    </header>
+    <!-- App Container (Simula moldura de telemóvel no PC e ocupa o ecrã todo no mobile) -->
+    <div id="app-container" class="w-full max-w-md min-h-screen sm:min-h-[85vh] sm:rounded-3xl card-custom flex flex-col overflow-hidden relative">
 
-    <!-- Quick Presets -->
-    <div class="grid grid-cols-2 gap-3 mb-6">
-      <button class="preset-btn preset-btn-active" data-preset="short">Curta 3,20€/2,5km</button>
-      <button class="preset-btn" data-preset="medium">Média 8,50€/11km</button>
-      <button class="preset-btn" data-preset="airport">Aeroporto 18,00€/22km</button>
+        <!-- TELA DE LOGIN -->
+        <section id="login-screen" class="absolute inset-0 z-50 bg-[#090a0f] flex flex-col justify-between p-6">
+            <div class="mt-12 text-center">
+                <div class="w-16 h-16 bg-emerald-500/15 border border-emerald-500/30 rounded-2xl mx-auto flex items-center justify-center mb-4">
+                    <span class="text-2xl">🚗</span>
+                </div>
+                <h1 class="text-2xl font-bold tracking-tight text-white">Copiloto TVDE</h1>
+                <p class="text-sm text-zinc-400 mt-1">Gestão inteligente e lucro líquido real</p>
+            </div>
+
+            <div class="space-y-4 my-auto">
+                <div>
+                    <label class="block text-xs font-medium text-zinc-400 mb-1">Email ou ID de Motorista</label>
+                    <input type="email" id="login-email" placeholder="motorista@email.com" class="w-full bg-[#1c2030] border border-zinc-800 rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-zinc-400 mb-1">Palavra-passe / PIN</label>
+                    <input type="password" id="login-pass" placeholder="••••••••" class="w-full bg-[#1c2030] border border-zinc-800 rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500 text-sm">
+                </div>
+                <button onclick="fazerLogin()" class="w-full gradient-emerald text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-emerald-950/50 hover:opacity-95 transition active:scale-[0.98]">
+                    Entrar na App
+                </button>
+            </div>
+
+            <div class="text-center pb-4">
+                <p class="text-xs text-zinc-500">Desenvolvido para Profissionais TVDE em Portugal</p>
+            </div>
+        </section>
+
+        <!-- TELA PRINCIPAL DA APP (Oculta até fazer login) -->
+        <div id="main-app" class="flex-1 flex flex-col hidden">
+            <!-- Header -->
+            <header class="p-4 border-b border-zinc-800/80 flex items-center justify-between bg-[#131620]/80 backdrop-blur-md sticky top-0 z-10">
+                <div class="flex items-center space-x-2">
+                    <span class="text-lg">⚡</span>
+                    <h2 class="font-bold text-base text-white tracking-wide">Copiloto TVDE</h2>
+                </div>
+                <button onclick="fazerLogout()" class="text-xs text-zinc-400 bg-zinc-800/60 px-3 py-1.5 rounded-lg hover:bg-zinc-800">Sair</button>
+            </header>
+
+            <!-- Abas (Pílulas) -->
+            <nav class="flex p-3 gap-2 bg-[#0d0f17] border-b border-zinc-800/40 text-xs font-medium overflow-x-auto">
+                <button class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3 py-1.5 rounded-full whitespace-nowrap">Calculadora</button>
+                <button class="text-zinc-400 bg-zinc-900/60 px-3 py-1.5 rounded-full whitespace-nowrap">Meta Diária</button>
+                <button class="text-zinc-400 bg-zinc-900/60 px-3 py-1.5 rounded-full whitespace-nowrap">Radar Zonas</button>
+            </nav>
+
+            <!-- Conteúdo Principal -->
+            <main class="p-4 space-y-4 flex-1 overflow-y-auto pb-8">
+                <!-- Atalhos Rápidos -->
+                <div>
+                    <span class="text-xs text-zinc-400 block mb-2 font-medium">Preenchimento Rápido</span>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="preencherAtalho(3.20, 2.5)" class="bg-[#1c2030] border border-zinc-800/80 p-2.5 rounded-xl text-left hover:border-emerald-500/50 transition">
+                            <span class="block text-xs font-bold text-white">Curta</span>
+                            <span class="text-[10px] text-emerald-400">3.20€ / 2.5km</span>
+                        </button>
+                        <button onclick="preencherAtalho(8.50, 11)" class="bg-[#1c2030] border border-zinc-800/80 p-2.5 rounded-xl text-left hover:border-emerald-500/50 transition">
+                            <span class="block text-xs font-bold text-white">Média</span>
+                            <span class="text-[10px] text-emerald-400">8.50€ / 11km</span>
+                        </button>
+                        <button onclick="preencherAtalho(18.00, 22)" class="bg-[#1c2030] border border-zinc-800/80 p-2.5 rounded-xl text-left hover:border-emerald-500/50 transition">
+                            <span class="block text-xs font-bold text-white">Aeroporto</span>
+                            <span class="text-[10px] text-emerald-400">18.00€ / 22km</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Formulário de Cálculo -->
+                <div class="card-custom p-4 rounded-2xl space-y-3">
+                    <h3 class="text-xs font-bold text-zinc-300 uppercase tracking-wider flex items-center gap-1.5">
+                        <span>📊</span> Calculadora de Lucro Líquido
+                    </h3>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] text-zinc-400 mb-1">Valor da Viagem (€)</label>
+                            <input type="number" id="valor" placeholder="18.00" class="w-full bg-[#1c2030] border border-zinc-800 rounded-xl p-2.5 text-white text-sm focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-zinc-400 mb-1">Km Totais</label>
+                            <input type="number" id="km" placeholder="22" class="w-full bg-[#1c2030] border border-zinc-800 rounded-xl p-2.5 text-white text-sm focus:outline-none focus:border-emerald-500">
+                        </div>
+                    </div>
+
+                    <button onclick="calcularLucro()" class="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-medium py-2.5 rounded-xl text-xs transition mt-2">
+                        Calcular Lucro da Viagem
+                    </button>
+                </div>
+
+                <!-- Resultado Final -->
+                <div class="gradient-emerald p-4 rounded-2xl shadow-lg shadow-emerald-950/30 text-white">
+                    <span class="text-xs font-medium uppercase tracking-wider opacity-90">Lucro Líquido Real</span>
+                    <div id="resultado" class="text-3xl font-extrabold mt-1">10.45 €</div>
+                    <p class="text-[11px] opacity-80 mt-1">Comissão da plataforma e combustível deduzidos.</p>
+                </div>
+            </main>
+        </div>
+
     </div>
 
-    <!-- Calculation Card -->
-    <div class="glass-card rounded-xl p-6 mb-6">
-      <h2 class="text-xl font-bold mb-4">🧮 Calculadora de Lucro Líquido</h2>
-      
-      <div class="grid grid-cols-2 gap-4 mb-4">
-        <div>
-          <label class="text-sm text-[var(--muted)] mb-2 block">Valor da Viagem (€)</label>
-          <input type="number" id="valor-viagem" step="0.01" min="0" class="input-field w-full py-3 px-4 text-lg" placeholder="Ex: 18.00">
-        </div>
-        <div>
-          <label class="text-sm text-[var(--muted)] mb-2 block">Km Totais (recolha + viagem)</label>
-          <input type="number" id="km-totais" min="0" class="input-field w-full py-3 px-4 text-lg" placeholder="Ex: 22">
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-4 mb-4">
-        <div>
-          <label class="text-sm text-[var(--muted)] mb-2 block">Consumo Veículo</label>
-          <input type="number" id="consumo" step="0.1" min="0" class="input-field w-full py-3 px-4 text-lg" placeholder="L/100km ou kWh">
-        </div>
-        <div>
-          <label class="text-sm text-[var(--muted)] mb-2 block">Preço Combustível</label>
-          <input type="number" id="preco-combustivel" step="0.01" min="0" class="input-field w-full py-3 px-4 text-lg" placeholder="€/L ou €/kWh">
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-4 mb-4">
-        <div>
-          <label class="text-sm text-[var(--muted)] mb-2 block">Plataforma</label>
-          <select id="plataforma" class="input-field w-full py-3 px-4">
-            <option value="25">Uber/Bolt TVDE (25%)</option>
-            <option value="20">Uber Eats/Glovo (20%)</option>
-          </select>
-        </div>
-        <div>
-          <label class="text-sm text-[var(--muted)] mb-2 block">Regime Fiscal</label>
-          <select id="regime" class="input-field w-full py-3 px-4">
-            <option value="livre">Recibos Verdes</option>
-            <option value="frota">Frota (10%/15%)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-3 gap-3 mb-6">
-        <div>
-          <div class="text-sm text-[var(--muted)] mb-1">Lucro/Km</div>
-          <div id="lucro-por-km" class="text-xl font-bold"></div>
-        </div>
-        <div>
-          <div class="text-sm text-[var(--muted)] mb-1">Lucro Líquido</div>
-          <div id="lucro-liquido" class="text-2xl font-bold text-[var(--accent-emerald)]"></div>
-        </div>
-        <div>
-          <div class="text-sm text-[var(--muted)] mb-1">Custo Combustível</div>
-          <div id="custo-combustivel" class="text-xl"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="text-sm text-[var(--muted)] mb-2">Status Rentabilidade</div>
-        <div class="flex gap-2">
-          <div id="traffic-light" class="flex gap-1">
-            <div class="traffic-light green" id="tl-green"></div>
-            <div class="traffic-light yellow" id="tl-yellow"></div>
-            <div class="traffic-light red" id="tl-red"></div>
-          </div>
-          <span id="status-text" class="text-sm"></span>
-        </div>
-      </div>
-
-      <button id="calcular-btn" class="btn-primary w-full py-3 px-4 font-semibold mt-4">
-        Calcular Lucro Líquido
-      </button>
-    </div>
-
-    <!-- Daily Meta Section -->
-    <div class="glass-card rounded-xl p-6 mb-6">
-      <h2 class="text-xl font-bold mb-4">🎯 Meta Diária & Turno</h2>
-      
-      <div class="mb-4">
-        <label class="text-sm text-[var(--muted)] mb-2 block">Meta de Lucro Hoje (€)</label>
-        <input type="number" id="meta-dia" step="0.01" min="0" class="input-field w-full py-3 px-4 text-lg" placeholder="Ex: 80">
-      </div>
-
-      <div class="mb-4">
-        <div class="flex justify-between text-sm text-[var(--muted)] mb-2">
-          <span>Acumulado hoje</span>
-          <span id="acumulado-hoje">0,00€</span>
-        </div>
-        <progress id="progress-metro" class="w-full" value="0" max="100">0%</progress>
-        <div class="text-xs text-[var(--muted)]">
-          <span id="percent-metro">0%</span> - <span id="restante-metro">80,00€ por atingir</span>
-        </div>
-      </div>
-
-      <div class="flex gap-3">
-        <button id="somar-btn" class="btn-yellow flex-1 py-2 px-3">+ Adicionar aos Ganhos de Hoje</button>
-        <button id="reset-btn" class="btn-red flex-1 py-2 px-3">Reset Diário</button>
-      </div>
-    </div>
-
-    <!-- Road Radar Section -->
-    <div class="grid grid-cols-2 gap-4 mb-6">
-      <div class="glass-card rounded-xl p-5">
-        <h3 class="text-sm font-bold mb-3 text-[var(--muted)]">🚨 Reportar Alerta</h3>
-        <div class="grid grid-cols-2 gap-2">
-          <button class="btn-red w-full py-3 text-sm">Fiscalização/PSP</button>
-          <button class="btn-yellow w-full py-3 text-sm">WC/Pausa</button>
-        </div>
-        <div class="grid grid-cols-2 gap-2 mt-3">
-          <button class="btn-primary w-full py-3 text-sm">Pico Aeroporto</button>
-          <button class="btn-green w-full py-3 text-sm">Posto Low-Cost</button>
-        </div>
-      </div>
-
-      <div class="glass-card rounded-xl p-5">
-        <h3 class="text-sm font-bold mb-3 text-[var(--muted)]">📡 Feed de Alertas</h3>
-        <div id="alert-feed" class="h-40 overflow-y-auto space-y-2 text-xs text-[var(--muted)]">
-          <div class="p-3 rounded text-green-400">✅ Nova rota sem alertas - 14:30</div>
-          <div class="p-3 rounded text-yellow-400">⚠️ Zona com fiscalização - 14:15</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bottom Bar -->
-    <div class="fixed bottom-0 left-0 right-0 p-6 flex justify-center flex-col sm:flex-row gap-4">
-      <button class="flex-1 btn-primary py-3 px-6 font-semibold">📊 Ver Histórico</button>
-      <button class="flex-1 btn-yellow py-3 px-6 font-semibold">💬 Partilhar</button>
-    </div>
-  </main>
-
-  <script>
-    // Initialize state from localStorage
-    const METAS_KEY = 'copiloto_metas';
-    const CONFIG_KEY = 'copiloto_config';
-    const ALERTS_KEY = 'copiloto_alerts';
-
-    let dailyMeta = parseFloat(localStorage.getItem('meta_dia')) || 80;
-    let dailyEarnings = parseFloat(localStorage.getItem('ganhos_dia')) || 0;
-    let vehicleConsumption = parseFloat(localStorage.getItem('consumo')) || 6.5;
-    let fuelPrice = parseFloat(localStorage.getItem('preco_combustivel')) || 1.80;
-    let platformRate = parseFloat(localStorage.getItem('plataforma')) || 25;
-    let regimeRate = localStorage.getItem('regime') || 'livre';
-
-    // Presets
-    const presets = {
-      short: { valor: 3.20, km: 2.5 },
-      medium: { valor: 8.50, km: 11 },
-      airport: { valor: 18.00, km: 22 }
-    };
-
-    // DOM Elements
-    const presetBtns = document.querySelectorAll('.preset-btn');
-    const calcularBtn = document.getElementById('calcular-btn');
-    const somarBtn = document.getElementById('somar-btn');
-    const resetBtn = document.getElementById('reset-btn');
-    const alertFeed = document.getElementById('alert-feed');
-
-    // Load presets
-    presetBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        presetBtns.forEach(b => b.classList.remove('preset-btn-active'));
-        btn.classList.add('preset-btn-active');
-      });
-    });
-
-    // Calculate profit
-    calcularBtn.addEventListener('click', () => {
-      const valor = parseFloat(document.getElementById('valor-viagem').value) || 0;
-      const km = parseFloat(document.getElementById('km-totais').value) || 0;
-      const consumo = parseFloat(document.getElementById('consumo').value) || vehicleConsumption;
-      const precoComb = parseFloat(document.getElementById('preco-combustivel').value) || fuelPrice;
-      const plataforma = parseFloat(document.getElementById('plataforma').value);
-      const regime = document.getElementById('regime').value;
-
-      // Calculate fuel cost
-      const consumoTotal = (consumo * km) / 100;
-      const custoCombustivel = consumoTotal * precoComb;
-
-      // Calculate platform commission
-      const comissao = valor * (plataforma / 100);
-
-      // Calculate net profit based on regime
-      let taxaFiscal;
-      if (regime === 'livre') {
-        // Recibos Verdes: IRS simplificado ~15-20% do lucro líquido
-        taxaFiscal = 0.18;
-      } else {
-        // Frota: Comissão fixa
-        taxaFiscal = (plataforma / 100) + 0.12;
-      }
-
-      const taxaAplicada = regime === 'livre' ? taxaFiscal : plataforma / 100;
-      const lucroLiquido = valor - custoCombustivel - (valor * taxaAplicada);
-      const lucroPorKm = lucroLiquido / km;
-
-      // Update display
-      document.getElementById('lucro-por-km').textContent = lucroPorKm.toFixed(2) + '€/km';
-      document.getElementById('lucro-liquido').textContent = lucroLiquido.toFixed(2) + '€';
-      document.getElementById('custo-combustivel').textContent = custoCombustivel.toFixed(2) + '€';
-
-      // Traffic light
-      const tlGreen = document.getElementById('tl-green');
-      const tlYellow = document.getElementById('tl-yellow');
-      const tlRed = document.getElementById('tl-red');
-      const statusText = document.getElementById('status-text');
-
-      if (lucroPorKm > 0.45) {
-        tlGreen.style.background = 'var(--accent-emerald)';
-        tlYellow.style.background = 'var(--border)';
-        tlRed.style.background = 'var(--border)';
-        statusText.textContent = '🟢 Rentável';
-        statusText.style.color = 'var(--accent-emerald)';
-      } else if (lucroPorKm >= 0.25) {
-        tlGreen.style.background = 'var(--accent-yellow)';
-        tlYellow.style.background = 'var(--accent-yellow)';
-        tlRed.style.background = 'var(--border)';
-        statusText.textContent = '🟡 Regular';
-        statusText.style.color = 'var(--accent-yellow)';
-      } else {
-        tlGreen.style.background = 'var(--border)';
-        tlYellow.style.background = 'var(--border)';
-        tlRed.style.background = 'var(--accent-red)';
-        statusText.textContent = '🔴 Prejuízo';
-        statusText.style.color = 'var(--accent-red)';
-      }
-    });
-
-    // Add to daily earnings
-    somarBtn.addEventListener('click', () => {
-      const valor = parseFloat(document.getElementById('valor-viagem').value) || 0;
-      const km = parseFloat(document.getElementById('km-totais').value) || 0;
-      const consumo = parseFloat(document.getElementById('consumo').value) || vehicleConsumption;
-      const precoComb = parseFloat(document.getElementById('preco-combustivel').value) || fuelPrice;
-      const plataforma = parseFloat(document.getElementById('plataforma').value);
-
-      const consumoTotal = (consumo * km) / 100;
-      const custoCombustivel = consumoTotal * precoComb;
-      const comissao = valor * (plataforma / 100);
-      const lucroLiquido = valor - custoCombustivel - comissao;
-
-      dailyEarnings += lucroLiquido;
-      localStorage.setItem('ganhos_dia', dailyEarnings.toString());
-
-      updateDailyProgress();
-      showAlert('✅ ' + lucroLiquido.toFixed(2) + '€ adicionados aos ganhos de hoje', 'green');
-    });
-
-    // Reset daily
-    resetBtn.addEventListener('click', () => {
-      dailyEarnings = 0;
-      localStorage.setItem('ganhos_dia', '0');
-      updateDailyProgress();
-      showAlert('📅 Reset do dia concluído', 'muted');
-    });
-
-    function updateDailyProgress() {
-      const percent = (dailyEarnings / dailyMeta) * 100;
-      const progress = document.getElementById('progress-metro');
-      const percentText = document.getElementById('percent-metro');
-      const restanteText = document.getElementById('restante-metro');
-
-      progress.value = Math.min(percent, 100);
-      percentText.textContent = Math.min(percent, 100).toFixed(1) + '%';
-      
-      const restante = Math.max(dailyMeta - dailyEarnings, 0);
-      restanteText.textContent = restante.toFixed(2) + '€ por atingir';
-
-      // Update color based on progress
-      if (percent >= 100) {
-        progress.style.background = 'linear-gradient(135deg, var(--accent-emerald), var(--accent-emerald-light))';
-      } else if (percent >= 50) {
-        progress.style.background = 'linear-gradient(135deg, var(--accent-yellow), #fbbf24)';
-      } else {
-        progress.style.background = 'linear-gradient(135deg, var(--accent-red), #f87171)';
-      }
-    }
-
-    // Add alert to feed
-    function showAlert(message, type = 'muted') {
-      const now = new Date();
-      const time = now.getHours() + ':' + ('0' + now.getMinutes()).slice(-2);
-      
-      const colorMap = {
-        green: 'text-[var(--accent-emerald)]',
-        yellow: 'text-[var(--accent-yellow)]',
-        red: 'text-[var(--accent-red)]',
-        muted: 'text-[var(--muted)]'
-      };
-
-      const div = document.createElement('div');
-      div.className = 'p-3 rounded flex items-center gap-2';
-      div.style.color = colorMap[type];
-      div.innerHTML = `<span class="font-medium">${type === 'green' ? '✅' : type === 'yellow' ? '⚠️' : type === 'red' ? '🔴' : 'ℹ️'}</span> ${message} - ${time}`;
-      
-      alertFeed.insertBefore(div, alertFeed.firstChild);
-      
-      // Keep only last 10 alerts
-      while (alertFeed.children.length > 10) {
-        alertFeed.removeChild(alertFeed.lastChild);
-      }
-    }
-
-    // Initialize
-    updateDailyProgress();
-    
-    // Calculate with first preset on load
-    document.querySelector('.preset-btn-active').click();
-  </script>
+    <script>
+        function fazerLogin() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+        }
+        function fazerLogout() {
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+        function preencherAtalho(val, km) {
+            document.getElementById('valor').value = val;
+            document.getElementById('km').value = km;
+            calcularLucro();
+        }
+        function calcularLucro() {
+            const val = parseFloat(document.getElementById('valor').value) || 0;
+            const km = parseFloat(document.getElementById('km').value) || 0;
+            // Estimativa rápida: 25% comissão + 0.10€/km combustível
+            const liquido = val * 0.75 - (km * 0.09);
+            document.getElementById('resultado').innerText = liquido > 0 ? liquido.toFixed(2) + ' €' : '0.00 €';
+        }
+    </script>
 </body>
 </html>
